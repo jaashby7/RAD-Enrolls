@@ -1,0 +1,15 @@
+{
+  "name": "rad-enrolls-edu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RAD Enrolls static higher education marketing website and research tools",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs --dir build",
+    "test": "node scripts/smoke-test.mjs"
+  }
+}

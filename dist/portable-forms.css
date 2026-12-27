@@ -1,0 +1,10 @@
+.portable-form-panel{text-align:left}
+.portable-lead-form{margin-top:1.25rem}
+.portable-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1.25rem}
+.portable-full{grid-column:1/-1}
+.portable-lead-form label{display:block;font-weight:600;color:#172e43;margin-bottom:.35rem}
+.portable-lead-form input,.portable-lead-form textarea{font:inherit;color:#172e43;background:#fff;border:1px solid #b8c7d3;border-radius:2px;width:100%;padding:.75rem;box-sizing:border-box}
+.portable-lead-form input:focus,.portable-lead-form textarea:focus{outline:2px solid #267dc8;outline-offset:1px}
+.portable-email,.portable-status{margin-top:1rem;font-size:.95rem}
+.portable-email a{text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:640px){.portable-field-grid{grid-template-columns:1fr}}

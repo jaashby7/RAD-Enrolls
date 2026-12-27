@@ -1,0 +1,10 @@
+{
+  "site_title": "RAD Enrolls | Higher Education Marketing",
+  "original_saved_version": 7,
+  "original_commit_sha": "188a1697327d5d71ef254154d249f9d28f4450d6",
+  "export_date": "2026-12-27",
+  "canonical_production_origin": "https://www.radenrollsedu.com",
+  "original_source_structure": "buildless static HTML/CSS/JavaScript in dist/",
+  "source_control_export": "complete tracked dist tree plus portability additions; Git history and proprietary hosting manifest intentionally omitted",
+  "production_domain_changed": false
+}

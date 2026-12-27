@@ -1,0 +1,59 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> rad-enrolls-edu@1.0.0 test
+> node scripts/smoke-test.mjs
+
+{
+  "directory": "dist",
+  "htmlFiles": 128,
+  "indexRoutes": 64,
+  "markdownFiles": 56,
+  "assetFiles": 74,
+  "localReferenceChecks": 8569,
+  "canonicalTags": 125,
+  "descriptionTags": 123,
+  "jsonLdBlocks": 26,
+  "errors": 0
+}
+Static output ready: build/ (base path /)
+HTTP OK: 73 routes at /
+{
+  "directory": "dist",
+  "htmlFiles": 128,
+  "indexRoutes": 64,
+  "markdownFiles": 56,
+  "assetFiles": 74,
+  "localReferenceChecks": 8569,
+  "canonicalTags": 125,
+  "descriptionTags": 123,
+  "jsonLdBlocks": 26,
+  "errors": 0
+}
+Static output ready: build/ (base path /rad-enrolls)
+{
+  "directory": "build",
+  "htmlFiles": 128,
+  "indexRoutes": 64,
+  "markdownFiles": 56,
+  "assetFiles": 74,
+  "localReferenceChecks": 8569,
+  "canonicalTags": 125,
+  "descriptionTags": 123,
+  "jsonLdBlocks": 26,
+  "errors": 0
+}
+HTTP OK: 73 routes at /rad-enrolls
+{
+  "directory": "dist",
+  "htmlFiles": 128,
+  "indexRoutes": 64,
+  "markdownFiles": 56,
+  "assetFiles": 74,
+  "localReferenceChecks": 8569,
+  "canonicalTags": 125,
+  "descriptionTags": 123,
+  "jsonLdBlocks": 26,
+  "errors": 0
+}
+Static output ready: build/ (base path /)
+PASS: source and two independent hosting paths.
