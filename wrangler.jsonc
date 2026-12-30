@@ -1,7 +1,7 @@
 {
-  "name": "rad-enrolls",
+  "name": "rad-enrolls-site",
   "compatibility_date": "2026-12-30",
   "assets": {
-    "directory": "./"
+    "directory": "./dist"
   }
 }
