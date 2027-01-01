@@ -63,3 +63,40 @@
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('pageshow', update);
 })();
+
+(() => {
+ const ID='G-Z3C35J2WWP',KEY='rad.analytics.preference';
+ let started=false;
+ window.dataLayer=window.dataLayer||[];
+ function choice(){try{return localStorage.getItem(KEY)}catch{return null}}
+ function start(){
+  if(started)return;
+  started=true;
+  window.gtag=function(){window.dataLayer.push(arguments)};
+  window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  window.gtag('js',new Date());
+  window.gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+  window.gtag('event','page_view',{page_location:location.origin+location.pathname,page_title:document.title});
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+ }
+ const old=choice();if(old==='yes')start();
+ const panel=document.createElement('aside');panel.className='rad-analytics-choice';panel.setAttribute('aria-label','Analytics preferences');
+ panel.innerHTML='<div><strong>Analytics preferences</strong><p>Help us understand how our website is used. Optional analytics can be declined.</p><a href="/privacy-policy/">Privacy policy</a></div><div class="rad-analytics-actions"><button type="button" data-choice="no">Decline</button><button type="button" data-choice="yes">Accept analytics</button></div>';
+ panel.hidden=!!old;document.body.appendChild(panel);
+ const control=document.createElement('button');control.className='rad-analytics-settings';control.type='button';control.textContent='Analytics preferences';
+ const footer=document.querySelector('footer');(footer||document.body).appendChild(control);
+ control.addEventListener('click',()=>{panel.hidden=false;panel.querySelector('button').focus()});
+ panel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+  const allow=button.dataset.choice==='yes';
+  try{localStorage.setItem(KEY,allow?'yes':'no')}catch{}
+  if(allow){
+   if(started)window.gtag('consent','update',{analytics_storage:'granted'});else start();
+   window['ga-disable-'+ID]=false;
+  }else if(started){window.gtag('consent','update',{analytics_storage:'denied'});window['ga-disable-'+ID]=true}
+  panel.hidden=true;control.focus({preventScroll:true});
+ }));
+ window.radTrackLead=(type)=>{
+  window.dataLayer.push({event:'rad_form_submit_success',form_type:type});
+  if(started&&choice()==='yes')window.gtag('event','generate_lead',{form_type:type});
+ };
+})();

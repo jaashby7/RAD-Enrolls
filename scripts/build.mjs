@@ -12,7 +12,7 @@ const formEndpoint=key=>{
  if(u.protocol!=='https:'||u.username||u.password)throw Error(key+' must be a public HTTPS URL, with no credentials');
  return u.href;
 };
-const endpoints={contact:formEndpoint('RAD_CONTACT_ENDPOINT'),rfp:formEndpoint('RAD_RFP_ENDPOINT'),playbook:formEndpoint('RAD_PLAYBOOK_ENDPOINT')};
+const endpoints={mode:process.env.NETLIFY==='true'&&process.env.RAD_NETLIFY_FORMS_ENABLED==='true'?'netlify':'email',contact:formEndpoint('RAD_CONTACT_ENDPOINT'),rfp:formEndpoint('RAD_RFP_ENDPOINT'),playbook:formEndpoint('RAD_PLAYBOOK_ENDPOINT')};
 const check=spawnSync(process.execPath,['scripts/check.mjs'],{stdio:'inherit'});
 if(check.status!==0)process.exit(check.status||1);
 await rm(out,{recursive:true,force:true}); await cp(src,out,{recursive:true});
